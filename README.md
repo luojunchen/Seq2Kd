@@ -55,7 +55,7 @@ conda activate seq2kd
 pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cu124
 
 # Install ESM2 and core dependencies
-pip install -r requirements.txt
+pip install fair-esm==2.0.0 numpy==1.26.4 pandas==2.2.3 scipy==1.14.0 click==8.0.4 tqdm==4.66.5 ruamel.yaml==0.16.12 matplotlib==3.9.2 jupyter ipykernel
 ```
 
 ### 3. ESM2 model weights
@@ -76,7 +76,7 @@ Seq2Kd/
 │   └── cfg01.yaml
 ├── checkpoints/                               # Model checkpoints (Git LFS)
 │   ├── esm/                                   # ESM2 weights (auto-downloaded)
-│   ├── seq2kd.pt                              # Main Seq2Kd checkpoint (with self-distillation)
+│   ├── seq2kd.pt                              # Main Seq2Kd checkpoint
 │   ├── perror-head/
 │   │   └── perror_head.pt                     # Optional pError uncertainty head
 │   └── Fig2b-related-checkpoints/             # 43-TF checkpoints for Figure 2B scaling law
@@ -105,7 +105,6 @@ Seq2Kd/
 │       └── common.py                          # Common utilities
 ├── run.sh                                     # Convenience script for standard inference
 ├── environment.yml                            # Conda environment specification
-├── requirements.txt                           # Pip requirements
 └── README.md
 ```
 
@@ -163,10 +162,10 @@ Inference writes a CSV file (`<input_stem>_output.csv`, see `examples/example_ou
 
 | Checkpoint | Description |
 |------------|-------------|
-| `checkpoints/seq2kd.pt` | Main Seq2Kd model trained on ivtFOODIE binding affinity data with self-distillation |
-| `checkpoints/perror-head/perror_head.pt` | Optional pError head trained on frozen Seq2Kd representations for uncertainty estimation |
-| `checkpoints/Fig2b-related-checkpoints/43TF-finetune-with-distillation.pt` | 43-TF model with self-distillation (Figure 2B) |
-| `checkpoints/Fig2b-related-checkpoints/43TF-finetune-without-distillation.pt` | 43-TF model without self-distillation (Figure 2B) |
+| `checkpoints/seq2kd.pt` | Main Seq2Kd model trained through three stages: pre-training, fine-tuning on ivtFOODIE binding affinity data, and self-distillation |
+| `checkpoints/perror-head/perror_head.pt` | Optional pError head for uncertainty estimation |
+| `checkpoints/Fig2b-related-checkpoints/43TF-finetune-with-distillation.pt` | Pre-trained and 43-TF fine-tuned Seq2Kd model with self-distillation (Figure 2B) |
+| `checkpoints/Fig2b-related-checkpoints/43TF-finetune-without-distillation.pt` | Pre-trained and 43-TF fine-tuned Seq2Kd model without self-distillation (Figure 2B) |
 
 ## Reproducibility Notebooks
 
@@ -186,7 +185,7 @@ Configuration files are located in `cfg/cfg01.yaml`. Key parameters:
 
 ## Dependencies
 
-Core packages (defined in `environment.yml` and `requirements.txt`):
+Core packages (defined in `environment.yml`):
 
 | Package | Version | Description |
 |---------|---------|-------------|
