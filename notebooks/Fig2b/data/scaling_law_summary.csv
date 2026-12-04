@@ -1,0 +1,22 @@
+dataset,x_value,y_mean,y_sem
+Without Distillation,1,0.303,0.11
+Without Distillation,5,0.49,0.05
+Without Distillation,10,0.51,0.046
+Without Distillation,15,0.59,0.042
+Without Distillation,20,0.62,0.0416
+Without Distillation,25,0.65,0.04
+Without Distillation,30,0.7,0.0509871089823573
+Without Distillation,35,0.71,0.0205123723274325
+Without Distillation,40,0.72,0.001
+Without Distillation,43,0.706692960996118,0.0
+With Distillation,43,0.7917232495658749,0.0
+Without Pretrain,1,0.02,0.0151033338420136
+Without Pretrain,5,0.15,0.068
+Without Pretrain,10,0.2,0.069
+Without Pretrain,15,0.25,0.0732599359959234
+Without Pretrain,20,0.32,0.058
+Without Pretrain,25,0.4,0.058
+Without Pretrain,30,0.41,0.0556
+Without Pretrain,35,0.41,0.059
+Without Pretrain,40,0.44,0.0495893531346146
+Without Pretrain,43,0.42,0.0

@@ -23,10 +23,10 @@ _t_start=$(date +%s)
 
 # Run inference
 python src/inference.py \
-  --model-path ./checkpoints/seq2kd_basic.pt \
+  --model-path ./checkpoints/seq2kd.pt \
   --config-path ./cfg/cfg01.yaml \
-  --input-path ./_inputs/example_input.txt \
-  --output-dir ./_outputs
+  --input-path ./examples/example_input.txt \
+  --output-dir ./examples
 
 # Timer end
 _t_end=$(date +%s)

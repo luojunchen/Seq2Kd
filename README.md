@@ -85,8 +85,8 @@ Seq2Kd/
 │   └── cfg01.yaml
 ├── checkpoints/                 # Model checkpoints
 │   ├── esm/                     # ESM2 model weights
-│   ├── seq2kd_basic.pt          # Seq2Kd model weights
-│   └── seq2kd_distillation.pt   # Weights including self-distillation
+│   ├── seq2kd.pt          # Seq2Kd model weights
+│   └── seq2kd.pt   # Weights including self-distillation
 ├── data/ 
 │   ├── DNA_mutation_dataset.txt # Benchmark data for DNA sequence variations
 │   └── TF_mutation_dataset.txt  # Benchmark data for TF amino acid mutations
@@ -98,8 +98,8 @@ Seq2Kd/
 │       ├── datasets.py          # Dataset classes
 │       ├── data_utils.py        # Data utilities
 │       └── common.py            # Common utilities
-├── _inputs/                     # Input data directory
-├── _outputs/                    # Output results directory
+├── inputs/                     # Input data directory
+├── outputs/                    # Output results directory
 ├── run.sh                       # Batch script for standard inference pipeline
 ├── environment.yml              # Conda environment file
 └── README.md                    # This file
@@ -113,10 +113,10 @@ To run binding affinity prediction, prepare your sequences in the input format a
 
 ```bash
 python src/inference.py \
-  --model-path ./checkpoints/seq2kd_basic.pt \
+  --model-path ./checkpoints/seq2kd.pt \
   --config-path ./cfg/cfg01.yaml \
-  --input-path ./_inputs/your_input.txt \
-  --output-dir ./_outputs
+  --input-path ./inputs/your_input.txt \
+  --output-dir ./examples
 ```
 
 Or use the provided script:
@@ -163,8 +163,8 @@ Place model checkpoint files in the `checkpoints/` directory:
 
 | Checkpoint | Description |
 |------------|-------------|
-| `seq2kd_basic.pt` | Base model trained on FOODIE experimental binding affinity data |
-| `seq2kd_distillation.pt` | Enhanced model with additional self-distillation training |
+| `seq2kd.pt` | Base model trained on FOODIE experimental binding affinity data |
+| `seq2kd.pt` | Enhanced model with additional self-distillation training |
 
 ## Dependencies
 
@@ -206,3 +206,7 @@ This project is licensed under the MIT License.
 ## Acknowledgments
 
 - [ESM](https://github.com/facebookresearch/esm) - Protein language models from Facebook AI Research
+
+## Reproducibility Notebooks
+
+See [notebooks/README.md](notebooks/README.md) for self-contained Jupyter notebooks and precomputed intermediate results reproducing Figures 2B, 2E, 3, 4A/B, and 5A/B.

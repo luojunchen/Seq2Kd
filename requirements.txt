@@ -1,17 +1,8 @@
-# Seq2Kd Requirements
-# 
-# Installation:
-#   1. First install PyTorch with CUDA 12.4:
-#      pip install torch==2.4.0 torchvision==0.19.0 torchaudio==2.4.0 --index-url https://download.pytorch.org/whl/cu124
-#
-#   2. Then install PyTorch Geometric extensions:
-#      pip install torch-scatter torch-sparse torch-cluster -f https://data.pyg.org/whl/torch-2.4.0+cu124.html
-#
-#   3. Finally install remaining requirements:
-#      pip install -r requirements.txt
+# Seq2Kd Python Dependencies
+# Install with: pip install -r requirements.txt
 
-# PyTorch Geometric
-torch-geometric==2.6.0
+# PyTorch
+torch==2.4.0
 
 # ESM2 Protein Language Model
 fair-esm==2.0.0
@@ -27,9 +18,8 @@ tqdm==4.66.5
 ruamel.yaml==0.16.12
 
 # Visualization
-matplotlib==3.9.1
+matplotlib==3.9.2
 
-# Other
-einops==0.8.0
-biopython==1.84
-
+# Jupyter Notebook
+jupyter
+ipykernel
