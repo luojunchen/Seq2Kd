@@ -20,4 +20,4 @@ Every notebook exposes two top-level switches:
 | `Fig2e/` | `Fig2e_external_benchmarks.ipynb` | External experimental assay benchmarks (TF mutation, DNA mutation, HITS-FLIP, PADIT-seq/MITOMI, HT-SELEX, SNP-SELEX) using `checkpoints/seq2kd.pt`. |
 | `Fig3/` | `Fig3_motif_enrichment_and_jsd.ipynb` | De novo motif discovery (`NRF1` 20k DNA demo + `STREME`) and direct on-the-fly computation of 5-bp min-match JSD vs. JASPAR2024 (644 TFs) from predicted PWMs. |
 | `Fig4/` | `Fig4_eqtl_and_go_enrichment.ipynb` | Per-TF eQTL Δaffinity inference demo, on-the-fly linear regression (`ETV2`/`SNAI1`), and GO enrichment (Fig 4A/B). |
-| `Fig5/` | `Fig5_clinvar_and_case_studies.ipynb` | ClinVar coding/promoter pathogenicity analysis (Fig 5A) and `TERT:c.-124C>T` / `F7:c.-61G>T` case studies with live single-variant all-TF scoring helper (Fig 5B). |
+| `Fig5/` | `Fig5_clinvar_and_case_studies.ipynb` | ClinVar coding/promoter pathogenicity analysis (Fig 5A) and `TERT:c.-124C>T` / `F7:c.-61T>G` case studies with live single-variant all-TF scoring helper (Fig 5B). |
